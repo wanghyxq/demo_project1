@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.alert.mapper.AlertTaskMapper">
+
+    <resultMap type="AlertTask" id="AlertTaskResult">
+        <result property="id" column="id"/>
+        <result property="msisdn" column="msisdn"/>
+        <result property="disposalMethod" column="disposal_method"/>
+        <result property="feedbackStatus" column="feedback_status"/>
+        <result property="phoneContactResult" column="phone_contact_result"/>
+        <result property="noPhoneContactReason" column="no_phone_contact_reason"/>
+        <result property="feedbackResult" column="feedback_result"/>
+        <result property="isFollowUp" column="is_follow_up"/>
+        <result property="interceptAmount" column="intercept_amount"/>
+        <result property="meetResult" column="meet_result"/>
+        <result property="meetDutyUnit" column="meet_duty_unit"/>
+        <result property="meetDutyOfficer" column="meet_duty_officer"/>
+        <result property="meetAddress" column="meet_address"/>
+        <result property="noMeetReason" column="no_meet_reason"/>
+        <result property="cannotMeetFilePath" column="cannot_meet_file_path"/>
+        <result property="cheatedType" column="cheated_type"/>
+        <result property="isReport" column="is_report"/>
+        <result property="cheatedAmount" column="cheated_amount"/>
+        <result property="remark" column="remark"/>
+        <result property="isFollowUp" column="is_follow_up"/>
+    </resultMap>
+
+    <sql id="selectAlertTaskVo">
+        select id, msisdn, disposal_method, feedback_status, phone_contact_result,
+               no_phone_contact_reason, feedback_result, is_follow_up, intercept_amount,
+               meet_result, meet_duty_unit, meet_duty_officer, meet_address,
+               no_meet_reason, cannot_meet_file_path, cheated_type, is_report, cheated_amount, remark, is_follow_up
+        from alert_disposal
+    </sql>
+
+    <select id="selectAlertTaskById" parameterType="Long" resultMap="AlertTaskResult">
+        <include refid="selectAlertTaskVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertAlertTask" parameterType="AlertTask" useGeneratedKeys="true" keyProperty="id">
+        insert into alert_disposal
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="msisdn != null">msisdn,</if>
+            <if test="disposalMethod != null">disposal_method,</if>
+            <if test="feedbackStatus != null">feedback_status,</if>
+            <if test="phoneContactResult != null">phone_contact_result,</if>
+            <if test="noPhoneContactReason != null">no_phone_contact_reason,</if>
+            <if test="feedbackResult != null">feedback_result,</if>
+            <if test="isFollowUp != null">is_follow_up,</if>
+            <if test="interceptAmount != null">intercept_amount,</if>
+            <if test="meetResult != null">meet_result,</if>
+            <if test="meetDutyUnit != null">meet_duty_unit,</if>
+            <if test="meetDutyOfficer != null">meet_duty_officer,</if>
+            <if test="meetAddress != null">meet_address,</if>
+            <if test="noMeetReason != null">no_meet_reason,</if>
+            <if test="cannotMeetFilePath != null and cannotMeetFilePath != ''">cannot_meet_file_path,</if>
+            <if test="cheatedType != null">cheated_type,</if>
+            <if test="isReport != null">is_report,</if>
+            <if test="cheatedAmount != null">cheated_amount,</if>
+            <if test="remark != null">remark</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="msisdn != null">#{msisdn},</if>
+            <if test="disposalMethod != null">#{disposalMethod},</if>
+            <if test="feedbackStatus != null">#{feedbackStatus},</if>
+            <if test="phoneContactResult != null">#{phoneContactResult},</if>
+            <if test="noPhoneContactReason != null">#{noPhoneContactReason},</if>
+            <if test="feedbackResult != null">#{feedbackResult},</if>
+            <if test="isFollowUp != null">#{isFollowUp},</if>
+            <if test="interceptAmount != null">#{interceptAmount},</if>
+            <if test="meetResult != null">#{meetResult},</if>
+            <if test="meetDutyUnit != null">#{meetDutyUnit},</if>
+            <if test="meetDutyOfficer != null">#{meetDutyOfficer},</if>
+            <if test="meetAddress != null">#{meetAddress},</if>
+            <if test="noMeetReason != null">#{noMeetReason},</if>
+            <if test="cannotMeetFilePath != null and cannotMeetFilePath != ''">#{cannotMeetFilePath},</if>
+            <if test="cheatedType != null">#{cheatedType},</if>
+            <if test="isReport != null">#{isReport},</if>
+            <if test="cheatedAmount != null">#{cheatedAmount},</if>
+            <if test="remark != null">#{remark}</if>
+        </trim>
+    </insert>
+
+<!--    &lt;!&ndash; 新增无法见面文件&ndash;&gt;-->
+<!--    <update id="updateAlertTask" parameterType="AlertTask">-->
+<!--        update alert_disposal-->
+<!--        <set>-->
+<!--            <if test="disposalMethod != null">disposal_method = #{disposalMethod},</if>-->
+<!--            <if test="feedbackStatus != null">feedback_status = #{feedbackStatus},</if>-->
+<!--            <if test="phoneContactResult != null">phone_contact_result = #{phoneContactResult},</if>-->
+<!--            <if test="noPhoneContactReason != null">no_phone_contact_reason = #{noPhoneContactReason},</if>-->
+<!--            <if test="feedbackResult != null">feedback_result = #{feedbackResult},</if>-->
+<!--            <if test="interceptAmount != null">intercept_amount = #{interceptAmount},</if>-->
+<!--            <if test="meetResult != null">meet_result = #{meetResult},</if>-->
+<!--            <if test="isFollowUp != null">is_follow_up = #{isFollowUp},</if>-->
+<!--            <if test="meetDutyUnit != null">meet_duty_unit = #{meetDutyUnit},</if>-->
+<!--            <if test="meetDutyOfficer != null">meet_duty_officer = #{meetDutyOfficer},</if>-->
+<!--            <if test="meetAddress != null">meet_address = #{meetAddress},</if>-->
+<!--            <if test="noMeetReason != null">no_meet_reason = #{noMeetReason},</if>-->
+<!--            <if test="cannotMeetFilePath != null and cannotMeetFilePath != ''">cannot_meet_file_path = #{cannotMeetFilePath},</if>-->
+<!--            <if test="cheatedType != null">cheated_type = #{cheatedType},</if>-->
+<!--            <if test="isReport != null">is_report = #{isReport},</if>-->
+<!--            <if test="cheatedAmount != null">cheated_amount = #{cheatedAmount},</if>-->
+<!--            <if test="remark != null">remark = #{remark},</if>-->
+<!--        </set>-->
+<!--        where msisdn = #{msisdn}-->
+<!--    </update>-->
+    <!-- 新增无法见面文件-->
+    <update id="updateAlertTask" parameterType="AlertTask">
+        update alert_disposal
+        <set>
+            <if test="id != null">id = #{id},</if>
+            <if test="msisdn != null">msisdn = #{msisdn},</if>
+            <if test="disposalMethod != null">disposal_method = #{disposalMethod},</if>
+            <if test="feedbackStatus != null">feedback_status = #{feedbackStatus},</if>
+            <if test="phoneContactResult != null">phone_contact_result = #{phoneContactResult},</if>
+            <if test="noPhoneContactReason != null">no_phone_contact_reason = #{noPhoneContactReason},</if>
+            <if test="feedbackResult != null">feedback_result = #{feedbackResult},</if>
+            <if test="interceptAmount != null">intercept_amount = #{interceptAmount},</if>
+            <if test="meetResult != null">meet_result = #{meetResult},</if>
+            <if test="isFollowUp != null">is_follow_up = #{isFollowUp},</if>
+            <if test="meetDutyUnit != null">meet_duty_unit = #{meetDutyUnit},</if>
+            <if test="meetDutyOfficer != null">meet_duty_officer = #{meetDutyOfficer},</if>
+            <if test="meetAddress != null">meet_address = #{meetAddress},</if>
+            <if test="noMeetReason != null">no_meet_reason = #{noMeetReason},</if>
+            <if test="cannotMeetFilePath != null and cannotMeetFilePath != ''">cannot_meet_file_path = #{cannotMeetFilePath},</if>
+            <if test="cheatedType != null">cheated_type = #{cheatedType},</if>
+            <if test="isReport != null">is_report = #{isReport},</if>
+            <if test="cheatedAmount != null">cheated_amount = #{cheatedAmount},</if>
+            <if test="remark != null">remark = #{remark},</if>
+        </set>
+        where id = #{id}
+    </update>
+
+</mapper>

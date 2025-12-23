@@ -1,0 +1,365 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.alert.mapper.UserAlertMapper">
+
+    <resultMap type="UserAlert" id="UserAlertResult">
+        <result property="id"    column="id"    />
+        <result property="msisdn"    column="msisdn"    />
+        <result property="city"    column="city"    />
+        <result property="type"    column="type"    />
+        <result property="host"    column="host"    />
+        <result property="cnName"    column="cn_name"    />
+        <result property="subcat"    column="subcat"    />
+        <result property="protocol"    column="protocol"    />
+        <result property="cnt"    column="cnt"    />
+        <result property="startTime"    column="start_time"    />
+        <result property="endTime"    column="end_time"    />
+        <result property="baseCity"    column="base_city"    />
+        <result property="baseCoutry"    column="base_coutry"    />
+        <result property="baseAdcode"    column="base_adcode"    />
+        <result property="baseTown"    column="base_town"    />
+        <result property="baseTowncode"    column="base_towncode"    />
+        <result property="dataTerm"    column="data_term"    />
+    </resultMap>
+
+    <resultMap type="AlertQueryDO" id="AlertQueryDOResult">
+        <result property="id" column="id"/>
+        <result property="msisdn" column="msisdn"/>
+        <result property="type" column="type"/>
+        <result property="host" column="host"/>
+        <result property="cnName" column="cn_name"/>
+        <result property="subcat" column="subcat"/>
+        <result property="cnt" column="cnt"/>
+        <result property="startTime" column="start_time"/>
+        <result property="endTime" column="end_time"/>
+        <result property="baseCoutry" column="base_coutry"/>
+        <result property="baseTown" column="base_town"/>
+        <result property="disposalMethod" column="disposal_method"/>
+        <result property="feedbackStatus" column="feedback_status"/>
+        <result property="noPhoneContactReason" column="no_phone_contact_reason"/>
+        <result property="feedbackResult" column="feedback_result"/>
+        <result property="interceptAmount" column="intercept_amount"/>
+        <result property="remark" column="remark"/>
+    </resultMap>
+
+    <!-- 详情信息结果映射-->
+    <resultMap id="DetailInfoResult" type="com.ruoyi.alert.domain.DetailInfoVO">
+        <!-- 映射 user_alert 表的字段 -->
+        <result property="id" column="id"/>
+        <result property="msisdn" column="msisdn"/>
+        <result property="city" column="city"/>
+        <result property="type" column="type"/>
+        <result property="host" column="host"/>
+        <result property="cnName" column="cn_name"/>
+        <result property="subcat" column="subcat"/>
+        <result property="protocol" column="protocol"/>
+        <result property="cnt" column="cnt"/>
+        <result property="startTime" column="start_time"/>
+        <result property="endTime" column="end_time"/>
+        <result property="baseCity" column="base_city"/>
+        <result property="baseCoutry" column="base_coutry"/>
+        <result property="baseAdcode" column="base_adcode"/>
+        <result property="baseTown" column="base_town"/>
+        <result property="baseTowncode" column="base_towncode"/>
+        <!-- 映射 alert_disposal 表的字段 -->
+        <result property="id" column="id"/>
+        <result property="disposalMethod" column="disposal_method"/>
+        <result property="feedbackStatus" column="feedback_status"/>
+        <result property="phoneContactResult" column="phone_contact_result"/>
+        <result property="noPhoneContactReason" column="no_phone_contact_reason"/>
+        <result property="feedbackResult" column="feedback_result"/>
+        <result property="interceptAmount" column="intercept_amount"/>
+        <result property="meetResult" column="meet_result"/>
+        <result property="meetDutyUnit" column="meet_duty_unit"/>
+        <result property="meetDutyOfficer" column="meet_duty_officer"/>
+        <result property="meetAddress" column="meet_address"/>
+        <result property="noMeetReason" column="no_meet_reason"/>
+        <result property="cannotMeetFilePath" column="cannot_meet_file_path"/>
+        <result property="cheatedType" column="cheated_type"/>
+        <result property="isReport" column="is_report"/>
+        <result property="cheatedAmount" column="cheated_amount"/>
+        <result property="remark" column="remark"/>
+        <result property="isFollowUp" column="is_follow_up"/>
+    </resultMap>
+
+    <sql id="selectUserAlertVo">
+        select ua.id, ua.msisdn, ua.city, ua.type, ua.host, ua.cn_name, ua.subcat, ua.protocol,
+               ua.cnt, ua.start_time, ua.end_time, ua.base_city, ua.base_coutry, ua.base_adcode,
+               ua.base_town, ua.base_towncode, ua.data_term
+        from user_alert ua
+                 left join sys_dept d on ua.dept_id = d.dept_id
+    </sql>
+
+    <!--  新-->
+    <sql id="selectUserAndAlertVo">
+        select
+            ua.id,
+            ua.msisdn,
+            ua.type,
+            ua.host,
+            ua.subcat,
+            ua.cnt,
+            ua.cn_name,
+            ua.start_time,
+            ua.end_time,
+            ua.base_coutry,
+            ua.base_town,
+            ad.disposal_method,
+            ad.feedback_status,
+            ad.no_phone_contact_reason,
+            ad.feedback_result,
+            ad.intercept_amount,
+            ad.remark
+        from user_alert ua
+                 left join alert_disposal ad on ua.id = ad.id
+                 left join sys_dept d on ua.dept_id = d.dept_id <!-- 新增部门表关联 -->
+    </sql>
+
+    <!--  详细信息查询-->
+    <sql id="selectDetailInfoVO">
+        select
+            ua.id,
+            ua.msisdn, ua.city, ua.type, ua.host, ua.cn_name, ua.subcat,
+            ua.protocol, ua.cnt, ua.start_time, ua.end_time, ua.base_city,
+            ua.base_coutry, ua.base_adcode, ua.base_town, ua.base_towncode,
+            ad.disposal_method, ad.feedback_status, ad.phone_contact_result, ad.no_phone_contact_reason,
+            ad.feedback_result, ad.intercept_amount, ad.meet_result, ad.meet_duty_unit,
+            ad.meet_duty_officer, ad.meet_address, ad.no_meet_reason, ad.cannot_meet_file_path, ad.cheated_type,
+            ad.is_report, ad.cheated_amount, ad.remark, ad.is_follow_up
+        from user_alert ua
+                 left join alert_disposal ad on ua.id = ad.id
+                 left join sys_dept d on ua.dept_id = d.dept_id <!-- 新增部门表关联 -->
+    </sql>
+
+    <!-- 查询用户预警与处置信息列表 -->
+    <select id="selectUserAndAlertList" parameterType="UserAlert" resultMap="AlertQueryDOResult">
+        <include refid="selectUserAndAlertVo"/>
+        <where>
+            <if test="id != null and id != ''"> and ua.id = #{id}</if>
+            <if test="msisdn != null and msisdn != ''"> and ua.msisdn = #{msisdn}</if>
+            <if test="type != null and type != ''"> and ua.type like concat('%', #{type}, '%')</if>
+            <if test="host != null and host != ''"> and ua.host like concat('%', #{host}, '%')</if>
+            <if test="baseCoutry != null and baseCoutry != ''"> and ua.base_coutry = #{baseCoutry}</if>
+            <if test="startTime != null and startTime != ''"> and ua.start_time like concat('%', #{startTime}, '%')</if>
+            <if test="endTime != null and endTime != ''"> and ua.end_time like concat('%', #{endTime}, '%')</if>
+            <!-- 数据权限过滤 -->
+            ${params.dataScope} <!-- 这里会生成基于部门表别名的数据权限条件 -->
+        </where>
+        order by ua.id asc
+    </select>
+
+    <!-- 查询非人工处置的用户预警与处置信息列表 -->
+    <select id="selectNonManualUserAndAlertList" parameterType="UserAlert" resultMap="AlertQueryDOResult">
+        select 
+            ua.id,
+            ua.msisdn,
+            ua.type,
+            ua.host,
+            ua.subcat,
+            ua.cnt,
+            ua.cn_name,
+            ua.start_time,
+            ua.end_time,
+            ua.base_coutry,
+            ua.base_town,
+            ad.disposal_method,
+            ad.feedback_status,
+            ad.no_phone_contact_reason,
+            ad.feedback_result,
+            ad.intercept_amount,
+            ad.remark
+        from user_alert ua
+        left join alert_disposal ad on ua.id = ad.id
+
+        <where>
+            <if test="id != null and id != ''"> and ua.id = #{id}</if>
+            <if test="msisdn != null and msisdn != ''"> and ua.msisdn = #{msisdn}</if>
+            <if test="type != null and type != ''"> and ua.type like concat('%', #{type}, '%')</if>
+            <if test="host != null and host != ''"> and ua.host like concat('%', #{host}, '%')</if>
+            <if test="baseCoutry != null and baseCoutry != ''"> and ua.base_coutry = #{baseCoutry}</if>
+            <if test="startTime != null and startTime != ''"> and ua.start_time like concat('%', #{start_time}, '%')</if>
+            <if test="endTime != null and endTime != ''"> and ua.end_time like concat('%', #{end_time}, '%')</if>
+            and (ad.disposal_method is null or ad.disposal_method not in (1, 2, 3))
+        </where>
+        order by ua.id asc
+    </select>
+
+    <!-- 查询所有用户预警与处置详细信息列表 -->
+    <select id="selectDetailInfoList" parameterType="UserAlert" resultMap="DetailInfoResult">
+        <include refid="selectDetailInfoVO"/>
+        <where>
+            <if test="id != null and id != ''"> and ua.id = #{id}</if>
+            <if test="msisdn != null and msisdn != ''"> and ua.msisdn = #{msisdn}</if>
+            <if test="type != null and type != ''"> and ua.type = #{type}</if>
+            <if test="host != null and host != ''"> and ua.host like concat('%', #{host}, '%')</if>
+            <if test="cnName != null and cnName != ''"> and ua.cn_name like concat('%', #{cnName}, '%')</if>
+            <if test="subcat != null and subcat != ''"> and ua.subcat = #{subcat}</if>
+            <if test="baseCoutry != null and baseCoutry != ''"> and ua.base_coutry = #{baseCoutry}</if>
+            <if test="startTime != null and startTime != ''"> and ua.start_time >= #{startTime}</if>
+            <if test="endTime != null and endTime != ''"> and ua.end_time like concat('%', #{end_time}, '%')</if>
+            <!-- 数据权限过滤 -->
+            ${params.dataScope} <!-- 这里会生成基于部门表别名的数据权限条件 -->
+        </where>
+        order by ua.id asc
+    </select>
+
+    <select id="selectDetailInfoById" parameterType="Long" resultMap="DetailInfoResult">
+        <include refid="selectDetailInfoVO"/>
+            WHERE ua.id = #{id}
+    </select>
+
+    <select id="selectUserAlertList" parameterType="UserAlert" resultMap="UserAlertResult">
+        <include refid="selectUserAlertVo"/>
+        <where>
+            <if test="id != null and id != ''"> and ua.id = #{id}</if>
+            <if test="msisdn != null  and msisdn != ''"> and ua.msisdn = #{msisdn}</if>
+            <if test="city != null  and city != ''"> and ua.city = #{city}</if>
+            <if test="type != null  and type != ''"> and ua.type = #{type}</if>
+            <if test="host != null  and host != ''"> and ua.host = #{host}</if>
+            <if test="cnName != null  and cnName != ''"> and ua.cn_name like concat('%', #{cnName}, '%')</if>
+            <if test="subcat != null  and subcat != ''"> and ua.subcat = #{subcat}</if>
+            <if test="protocol != null  and protocol != ''"> and ua.protocol = #{protocol}</if>
+            <if test="cnt != null "> and ua.cnt = #{cnt}</if>
+            <if test="startTime != null  and startTime != ''"> and ua.start_time = #{startTime}</if>
+            <if test="endTime != null  and endTime != ''"> and ua.end_time = #{endTime}</if>
+            <if test="baseCity != null  and baseCity != ''"> and ua.base_city = #{baseCity}</if>
+            <if test="baseCoutry != null  and baseCoutry != ''"> and ua.base_coutry = #{baseCoutry}</if>
+            <if test="baseAdcode != null  and baseAdcode != ''"> and ua.base_adcode = #{baseAdcode}</if>
+            <if test="baseTown != null  and baseTown != ''"> and ua.base_town = #{baseTown}</if>
+            <if test="baseTowncode != null  and baseTowncode != ''"> and ua.base_towncode = #{baseTowncode}</if>
+            <if test="dataTerm != null  and dataTerm != ''"> and ua.data_term = #{dataTerm}</if>
+            <!-- 数据权限过滤 -->
+            ${params.dataScope} <!-- 这里会生成基于部门表别名的数据权限条件 -->
+        </where>
+    </select>
+
+    <select id="selectUserAlertById" parameterType="Long" resultMap="UserAlertResult">
+        <include refid="selectUserAlertVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertUserAlert" parameterType="UserAlert" useGeneratedKeys="true" keyProperty="id">
+        insert into user_alert
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="msisdn != null and msisdn != ''">msisdn,</if>
+            <if test="city != null and city != ''">city,</if>
+            <if test="type != null and type != ''">type,</if>
+            <if test="host != null and host != ''">host,</if>
+            <if test="cnName != null">cn_name,</if>
+            <if test="subcat != null and subcat != ''">subcat,</if>
+            <if test="protocol != null and protocol != ''">protocol,</if>
+            <if test="cnt != null">cnt,</if>
+            <if test="startTime != null and startTime != ''">start_time,</if>
+            <if test="endTime != null and endTime != ''">end_time,</if>
+            <if test="baseCity != null and baseCity != ''">base_city,</if>
+            <if test="baseCoutry != null and baseCoutry != ''">base_coutry,</if>
+            <if test="deptId != null and deptId != ''">dept_id,</if>
+            <if test="baseAdcode != null and baseAdcode != ''">base_adcode,</if>
+            <if test="baseTown != null and baseTown != ''">base_town,</if>
+            <if test="baseTowncode != null and baseTowncode != ''">base_towncode,</if>
+            <if test="dataTerm != null and dataTerm != ''">data_term,</if>
+            <if test="sourceFile != null and sourceFile != ''">source_file,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="msisdn != null and msisdn != ''">#{msisdn},</if>
+            <if test="city != null and city != ''">#{city},</if>
+            <if test="type != null and type != ''">#{type},</if>
+            <if test="host != null and host != ''">#{host},</if>
+            <if test="cnName != null">#{cnName},</if>
+            <if test="subcat != null and subcat != ''">#{subcat},</if>
+            <if test="protocol != null and protocol != ''">#{protocol},</if>
+            <if test="cnt != null">#{cnt},</if>
+            <if test="startTime != null and startTime != ''">#{startTime},</if>
+            <if test="endTime != null and endTime != ''">#{endTime},</if>
+            <if test="baseCity != null and baseCity != ''">#{baseCity},</if>
+            <if test="baseCoutry != null and baseCoutry != ''">#{baseCoutry},</if>
+            <if test="deptId != null and deptId != ''">#{deptId},</if>
+            <if test="baseAdcode != null and baseAdcode != ''">#{baseAdcode},</if>
+            <if test="baseTown != null and baseTown != ''">#{baseTown},</if>
+            <if test="baseTowncode != null and baseTowncode != ''">#{baseTowncode},</if>
+            <if test="dataTerm != null and dataTerm != ''">#{dataTerm},</if>
+            <if test="sourceFile != null and sourceFile != ''">#{sourceFile},</if>
+        </trim>
+    </insert>
+
+    <update id="updateUserAlert" parameterType="UserAlert">
+        update user_alert
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="msisdn != null and msisdn != ''">msisdn = #{msisdn},</if>
+            <if test="city != null and city != ''">city = #{city},</if>
+            <if test="type != null and type != ''">type = #{type},</if>
+            <if test="host != null and host != ''">host = #{host},</if>
+            <if test="cnName != null">cn_name = #{cnName},</if>
+            <if test="subcat != null and subcat != ''">subcat = #{subcat},</if>
+            <if test="protocol != null and protocol != ''">protocol = #{protocol},</if>
+            <if test="cnt != null">cnt = #{cnt},</if>
+            <if test="startTime != null and startTime != ''">start_time = #{startTime},</if>
+            <if test="endTime != null and endTime != ''">end_time = #{endTime},</if>
+            <if test="baseCity != null and baseCity != ''">base_city = #{baseCity},</if>
+            <if test="baseCoutry != null and baseCoutry != ''">base_coutry = #{baseCoutry},</if>
+            <if test="baseAdcode != null and baseAdcode != ''">base_adcode = #{baseAdcode},</if>
+            <if test="baseTown != null and baseTown != ''">base_town = #{baseTown},</if>
+            <if test="baseTowncode != null and baseTowncode != ''">base_towncode = #{baseTowncode},</if>
+            <if test="dataTerm != null and dataTerm != ''">data_term = #{dataTerm},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <update id="updateUserAlertByMsisdn" parameterType="UserAlert">
+        update user_alert
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="city != null and city != ''">city = #{city},</if>
+            <if test="type != null and type != ''">type = #{type},</if>
+            <if test="host != null and host != ''">host = #{host},</if>
+            <if test="cnName != null">cn_name = #{cnName},</if>
+            <if test="subcat != null and subcat != ''">subcat = #{subcat},</if>
+            <if test="protocol != null and protocol != ''">protocol = #{protocol},</if>
+            <if test="cnt != null">cnt = #{cnt},</if>
+            <if test="startTime != null and startTime != ''">start_time = #{startTime},</if>
+            <if test="endTime != null and endTime != ''">end_time = #{endTime},</if>
+            <if test="baseCity != null and baseCity != ''">base_city = #{baseCity},</if>
+            <if test="baseCoutry != null and baseCoutry != ''">base_coutry = #{baseCoutry},</if>
+            <if test="baseAdcode != null and baseAdcode != ''">base_adcode = #{baseAdcode},</if>
+            <if test="baseTown != null and baseTown != ''">base_town = #{baseTown},</if>
+            <if test="baseTowncode != null and baseTowncode != ''">base_towncode = #{baseTowncode},</if>
+            <if test="dataTerm != null and dataTerm != ''">data_term = #{dataTerm},</if>
+        </trim>
+        where msisdn = #{msisdn}
+    </update>
+
+    <delete id="deleteUserAlertById" parameterType="Long">
+        delete from user_alert where id = #{id}
+    </delete>
+
+    <delete id="deleteUserAlertByIds" parameterType="String">
+        delete from user_alert where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <!-- 根据cnName查询同一类的信息列表 -->
+    <select id="selectUserAlertByType" parameterType="Integer" resultMap="UserAlertResult">
+        <include refid="selectUserAlertVo"/>
+        where type = #{type}
+    </select>
+
+    <!-- 查询用户预警与处置信息列表 -->
+    <insert id="batchInsert">
+        INSERT INTO user_alert (
+        msisdn, city, type, host, cn_name, subcat, protocol,
+        cnt, start_time, end_time, base_city, base_coutry,
+        dept_id, base_adcode, base_town, base_towncode, data_term
+        ) VALUES
+        <foreach collection="list" item="item" separator=",">
+            (
+            #{item.msisdn}, #{item.city}, #{item.type}, #{item.host}, #{item.cnName},
+            #{item.subcat}, #{item.protocol}, #{item.cnt}, #{item.startTime}, #{item.endTime},
+            #{item.baseCity}, #{item.baseCoutry}, #{item.deptId}, #{item.baseAdcode},
+            #{item.baseTown}, #{item.baseTowncode}, #{item.dataTerm}
+            )
+        </foreach>
+    </insert>
+</mapper>
